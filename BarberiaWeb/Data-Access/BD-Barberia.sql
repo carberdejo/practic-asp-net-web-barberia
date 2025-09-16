@@ -22,6 +22,7 @@ CREATE TABLE SEDES(
 );
 GO
 
+
 INSERT INTO SEDES VALUES
 ('Lima'),
 ('Miraflores'),
