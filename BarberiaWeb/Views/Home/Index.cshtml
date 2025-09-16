@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Barbería PureStyle";
+}
+
+@if (TempData["mensaje"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["mensaje"]
+    </div>
+}
+
+<!-- Hero Banner -->
+<div class="bg-dark text-white text-center p-5 mb-4 rounded shadow">
+    <h1 class="display-3 fw-bold">Bienvenido a Barbería PureStyle</h1>
+    <p class="lead">Donde el estilo y la confianza se encuentran</p>
+    <a href="@Url.Action("CreateReserva","Reserva")" class="btn btn-primary btn-lg mt-3">
+        Reserva tu cita ahora
+    </a>
+</div>
+
+<!-- Servicios destacados -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Nuestros Servicios</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <img src="~/img/img1.jpeg" class="card-img-top" alt="Corte de Pelo">
+                <div class="card-body">
+                    <h5 class="card-title">Corte de Pelo</h5>
+                    <p class="card-text">Los mejores cortes modernos y clásicos a tu medida.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <img src="~/img/img2.jpeg" class="card-img-top" alt="Arreglo de Barba">
+                <div class="card-body">
+                    <h5 class="card-title">Arreglo de Barba</h5>
+                    <p class="card-text">Déjate asesorar por expertos en estilo masculino.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <img src="~/img/img3.jpeg" class="card-img-top" alt="Limpieza Facial">
+                <div class="card-body">
+                    <h5 class="card-title">Limpieza Facial</h5>
+                    <p class="card-text">Cuida tu piel con tratamientos revitalizantes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Horarios -->
+<div class="bg-light p-5 mt-5 text-center rounded shadow-sm">
+    <h3>Horario de Atención</h3>
+    <p class="mb-1">Lunes a Viernes: 9:00 am - 8:00 pm</p>
+    <p class="mb-1">Sábados: 9:00 am - 6:00 pm</p>
+    <p class="mb-0">Domingos: Cerrado</p>
+</div>
+@section Scripts
+{
+    <script type="text/javascript">
+        $(".alert").delay(5000).slideUp(200, function(){});
+    </script>
+}

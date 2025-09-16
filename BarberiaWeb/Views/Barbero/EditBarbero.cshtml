@@ -1,0 +1,73 @@
+﻿@model BarberiaWeb.Models.TbBarbero
+
+@{
+    ViewData["Title"] = "EditBarbero";
+}
+
+<h1>EditBarbero</h1>
+
+<h4>TbBarbero</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditBarbero">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdBarb" />
+            <div class="form-group">
+                <label asp-for="DniBarb" class="control-label"></label>
+                <input asp-for="DniBarb" class="form-control" />
+                <span asp-validation-for="DniBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NombBarb" class="control-label"></label>
+                <input asp-for="NombBarb" class="form-control" />
+                <span asp-validation-for="NombBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ApeBarb" class="control-label"></label>
+                <input asp-for="ApeBarb" class="form-control" />
+                <span asp-validation-for="ApeBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TelefoBarb" class="control-label"></label>
+                <input asp-for="TelefoBarb" class="form-control" />
+                <span asp-validation-for="TelefoBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CorreoBarb" class="control-label"></label>
+                <input asp-for="CorreoBarb" class="form-control" />
+                <span asp-validation-for="CorreoBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Contrasena" class="control-label"></label>
+                <input asp-for="Contrasena" class="form-control" />
+                <span asp-validation-for="Contrasena" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SalarioBarb" class="control-label"></label>
+                <input asp-for="SalarioBarb" class="form-control" />
+                <span asp-validation-for="SalarioBarb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaContratacion" class="control-label"></label>
+                <input asp-for="FechaContratacion" class="form-control" />
+                <span asp-validation-for="FechaContratacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdSede" class="control-label"></label>
+                @Html.DropDownList("IdSede", ViewBag.sede as SelectList, "Seleccione", new { @class = "form-select" })
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

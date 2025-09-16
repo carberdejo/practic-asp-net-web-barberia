@@ -1,0 +1,72 @@
+﻿@model IEnumerable<BarberiaWeb.Models.TbBarbero>
+
+@{
+    ViewData["Title"] = "IndexBarberos";
+}
+
+<h1>IndexBarberos</h1>
+
+<p>
+    <a asp-action="CreateBarbero">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DniBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApeBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TelefoBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CorreoBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SalarioBarb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaContratacion)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DniBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApeBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TelefoBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CorreoBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalarioBarb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaContratacion)
+            </td>
+            <td>
+                    <a asp-action="EditBarbero" asp-route-id="@item.IdBarb">Editar</a> |
+                    <a asp-action="DetailsBarbero" asp-route-id="@item.IdBarb">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdBarb">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

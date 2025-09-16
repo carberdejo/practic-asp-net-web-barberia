@@ -1,0 +1,108 @@
+﻿@model List<BarberiaWeb.Models.DetalleServicio>
+
+@{
+    ViewData["Title"] = "Agregar Servicios a la Reserva";
+    var cliente = Context.Session.GetString("cliente") != null
+        ? Newtonsoft.Json.JsonConvert.DeserializeObject<BarberiaWeb.Models.TbReservarCita>(Context.Session.GetString("cliente"))
+        : null;
+}
+
+<div class="d-flex justify-content-center align-items-start min-vh-100 py-5" style="background: linear-gradient(135deg, #1c1c1c, #2e2e2e);">
+    <div class="card shadow-lg p-4 w-75" style="background-color:#fffbe6; border-radius:15px;">
+        <div class="text-center mb-4">
+            <img src="~/img/logo-barberia.png" alt="Logo Barbería" style="width:70px;height:70px;" class="mb-2" />
+            <h2 class="fw-bold" style="color:#b8860b;">Agregar Servicios</h2>
+            <p class="text-muted">Selecciona los servicios para la cita</p>
+        </div>
+
+        @if (cliente != null)
+        {
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header fw-bold" style="background-color:#b8860b; color:white;">
+                    Datos de la Cabecera
+                </div>
+                <div class="card-body">
+                    <p><strong>Cliente:</strong> @cliente.NombCliente @cliente.ApeCliente</p>
+                    <p><strong>DNI:</strong> @cliente.DniCliente</p>
+                    <p><strong>Teléfono:</strong> @cliente.TelCliente</p>
+                    <p><strong>Fecha:</strong> @cliente.FechaHora</p>
+                    <p><strong>Sede:</strong> @cliente.IdSede</p>
+                    <p><strong>Barbero:</strong> @cliente.IdBarbero</p>
+                </div>
+            </div>
+        }
+
+        <!-- Formulario para agregar servicios -->
+        <form asp-action="AgregarServicio" method="post" class="mb-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Servicio</label>
+                    @Html.DropDownList("IdServicio", ViewBag.servicios as SelectList, "Seleccione un servicio", new { @class = "form-select" })
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Cantidad</label>
+                    <input type="number" name="Cantidad" class="form-control" required />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Precio</label>
+                    <input type="number" step="0.01" name="Precio" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <input type="submit" value="Agregar Servicio" class="btn fw-bold" style="background-color:#b8860b; color:white;" />
+            </div>
+        </form>
+
+        <hr />
+
+        <!-- Tabla de servicios agregados -->
+        @if (Model != null && Model.Any())
+        {
+            <h3 class="mb-3">Servicios Agregados</h3>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Servicio</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.IdServicio</td>
+                            <td>@item.cantidad</td>
+                            <td>S/ @item.Precio</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-grid mt-3">
+                <a asp-action="FinalizarReserva" class="btn btn-success fw-bold">Finalizar Reserva</a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center mt-3">
+                No hay servicios en la reserva todavía.
+            </div>
+        }
+
+        <div class="mt-4 text-center">
+            <a asp-action="CreateReserva" class="text-decoration-none" style="color:#b8860b;">← Volver a Cabecera</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

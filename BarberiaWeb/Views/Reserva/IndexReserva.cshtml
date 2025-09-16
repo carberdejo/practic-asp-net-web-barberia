@@ -1,0 +1,52 @@
+﻿@model IEnumerable<BarberiaWeb.Models.TbReservarCita>
+
+@{
+    ViewData["Title"] = "Listado de Reservas";
+}
+
+<div class="d-flex justify-content-center align-items-start min-vh-100 py-5" style="background: linear-gradient(135deg, #1c1c1c, #2e2e2e);">
+    <div class="card shadow-lg p-4 w-75" style="background-color:#fffbe6; border-radius:15px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold" style="color:#b8860b;">Reservas Registradas</h2>
+            <a asp-action="CreateReserva" class="btn fw-bold" style="background-color:#b8860b; color:white;">
+                + Nueva Reserva
+            </a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.NombCliente)</th>
+                        <th>@Html.DisplayNameFor(model => model.ApeCliente)</th>
+                        <th>@Html.DisplayNameFor(model => model.DniCliente)</th>
+                        <th>@Html.DisplayNameFor(model => model.TelCliente)</th>
+                        <th>@Html.DisplayNameFor(model => model.FechaHora)</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.NombCliente</td>
+                            <td>@item.ApeCliente</td>
+                            <td>@item.DniCliente</td>
+                            <td>@item.TelCliente</td>
+                            <td>@item.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                            
+                  
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                No hay reservas registradas todavía.
+            </div>
+        }
+    </div>
+</div>

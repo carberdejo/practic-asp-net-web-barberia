@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BarberiaWeb.Models.Servicio>
+
+@{
+    ViewData["Title"] = "IndexServicio";
+}
+
+<h1>IndexServicio</h1>
+
+<p>
+    <a asp-action="CreateServicios">Crear</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NomServicio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomServicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                    <a asp-action="EditServicios" asp-route-id="@item.IdServicio">Edit</a> |
+                    <a asp-action="DetailsServicios" asp-route-id="@item.IdServicio">Detalle</a> |
+                    <a asp-action="DeleteServicios" asp-route-id="@item.IdServicio">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
